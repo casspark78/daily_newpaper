@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>HANS 데일리 — 2026년 12월 31일</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Noto Sans CJK KR", sans-serif;
+    background: #f2ede0;
+    color: #222222;
+    margin: 0;
+    padding: 30px 12px;
+  }
+  .paper {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #fffdf8;
+    border: 1px solid #d8d0bb;
+    padding: 36px 44px 50px;
+    box-shadow: 0 2px 18px rgba(0,0,0,0.06);
+  }
+  .masthead {
+    text-align: center;
+    border-bottom: 4px double #2b2b2b;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+  }
+  .masthead h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 46px;
+    letter-spacing: 4px;
+    margin: 0;
+    color: #1a1a1a;
+  }
+  .masthead .tagline {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #8a8272;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+  .dateline {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    color: #555;
+    border-bottom: 1px solid #2b2b2b;
+    padding: 8px 0 10px;
+    margin-bottom: 26px;
+  }
+  section {
+    margin-bottom: 30px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #e4ddc9;
+  }
+  section:last-child { border-bottom: none; }
+  .section-num {
+    display: inline-block;
+    font-size: 11px;
+    color: #a3123a;
+    letter-spacing: 2px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    margin: 0 0 12px;
+    color: #1a1a1a;
+    border-left: 4px solid #a3123a;
+    padding-left: 10px;
+  }
+  p { line-height: 1.7; font-size: 14.5px; margin: 6px 0; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  li { line-height: 1.7; font-size: 14.5px; margin-bottom: 6px; }
+  a { color: #0b4a8f; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .quote-box {
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 17px;
+    text-align: center;
+    color: #3a3a3a;
+    padding: 18px 30px;
+    background: #f7f2e6;
+    border-top: 1px solid #d8d0bb;
+    border-bottom: 1px solid #d8d0bb;
+  }
+  .quote-attr {
+    font-family: "Noto Sans CJK KR", sans-serif;
+    font-style: normal;
+    font-size: 12.5px;
+    color: #8a8272;
+    margin-top: 10px;
+  }
+  .quote-attr .who { font-weight: 700; color: #6b6459; }
+  .fortune-grid {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .fortune-card {
+    flex: 1 1 180px;
+    background: #f7f2e6;
+    padding: 14px 16px;
+    border-radius: 6px;
+  }
+  .fortune-card h3 {
+    font-size: 13px;
+    margin: 0 0 6px;
+    color: #a3123a;
+  }
+  .fortune-note {
+    font-size: 11px;
+    color: #9a9284;
+    margin-top: 10px;
+  }
+  .two-col {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .two-col .col-text { flex: 1 1 260px; }
+  .two-col .col-table { flex: 1 1 320px; }
+  .standings-table, .rank-table, .golf-table, .event-table, .stove-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .standings-table th, .standings-table td,
+  .rank-table th, .rank-table td,
+  .golf-table th, .golf-table td,
+  .event-table th, .event-table td,
+  .stove-table th, .stove-table td {
+    padding: 5px 6px;
+    text-align: center;
+    border-bottom: 1px solid #e4ddc9;
+  }
+  .standings-table th, .rank-table th, .golf-table th, .event-table th, .stove-table th {
+    background: #f7f2e6;
+    color: #a3123a;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .standings-table td:nth-child(2) { text-align: left; }
+  .standings-table tr.is-lg td { background: #f7f2e6; font-weight: 700; }
+  .rank-table td:nth-child(2), .rank-table td:nth-child(3) { text-align: left; }
+  .golf-table td:nth-child(n+2) { text-align: left; }
+  .golf-table td:first-child { font-weight: 700; color: #a3123a; }
+  .golf-table tr.is-off td { color: #9a9284; }
+  .event-table td:nth-child(n+2) { text-align: left; }
+  .stove-table td:nth-child(n+2) { text-align: left; }
+  .stove-table td:first-child { white-space: nowrap; color: #9a9284; font-size: 12px; }
+  .stove-table tr.is-lg td { background: #f7f2e6; font-weight: 700; }
+  .ott-pick {
+    background: #f7f2e6;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin-bottom: 10px;
+  }
+  .ott-pick:last-child { margin-bottom: 0; }
+  .ott-title { font-weight: 700; font-size: 15px; color: #1a1a1a; }
+  .ott-meta { font-size: 12px; color: #9a9284; margin-top: 2px; }
+  .ott-desc { font-size: 13.5px; margin-top: 6px; line-height: 1.6; }
+  .event-table td:first-child { white-space: nowrap; font-weight: 700; color: #a3123a; }
+  .book-pick {
+    background: #f7f2e6;
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin-top: 14px;
+  }
+  .book-pick h3 {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #a3123a;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .history-list li strong { color: #a3123a; }
+  .standings-note {
+    font-size: 11px;
+    color: #9a9284;
+    margin-top: 6px;
+  }
+  .weather-box {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .weather-card {
+    flex: 1 1 200px;
+    background: #f7f2e6;
+    padding: 12px 16px;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .english-article {
+    background: #f7f2e6;
+    padding: 18px 22px;
+    border-radius: 6px;
+    font-size: 14.5px;
+    line-height: 1.8;
+  }
+  .english-article .eng-text { font-family: Georgia, serif; }
+  .vocab-list { margin-top: 14px; font-size: 13.5px; }
+  .vocab-list li { margin-bottom: 4px; }
+  .comprehension-q {
+    margin-top: 12px;
+    font-size: 13.5px;
+    font-style: italic;
+    color: #333;
+  }
+  .placeholder-note {
+    font-size: 13px;
+    color: #7a7368;
+    background: #f2eee0;
+    padding: 10px 14px;
+    border-radius: 6px;
+  }
+  .news-category { margin-bottom: 18px; }
+  .news-category:last-child { margin-bottom: 0; }
+  .news-category h3 {
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #a3123a;
+    margin: 0 0 8px;
+    font-weight: 700;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e4ddc9;
+  }
+  .news-category ul { margin-top: 0; }
+  .pattern-list { list-style: none; padding-left: 0; margin: 6px 0 0; counter-reset: pat; }
+  .pattern-list li {
+    background: #f7f2e6;
+    border-radius: 6px;
+    padding: 12px 16px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .pattern-list li:last-child { margin-bottom: 0; }
+  .pat {
+    font-family: Georgia, serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: #1a1a1a;
+  }
+  .pat .slot { color: #a3123a; font-weight: 700; }
+  .pat-ko { font-size: 13px; color: #7a7368; margin-top: 3px; }
+  .pat-ex {
+    font-size: 13.5px;
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid #e4ddc9;
+    line-height: 1.6;
+  }
+  .pat-ex .eng { font-family: Georgia, serif; }
+  .pat-ex .kor { color: #7a7368; }
+  .pat-cat {
+    font-size: 10.5px;
+    color: #9a9284;
+    letter-spacing: 0.5px;
+    margin-top: 6px;
+  }
+  footer {
+    text-align: center;
+    font-size: 11px;
+    color: #9a9284;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="paper">
+
+  <div class="masthead">
+    <h1>HANS 데일리</h1>
+    <div class="tagline">Your Personal Morning Edition</div>
+  </div>
+  <div class="dateline">
+    <span>2026년 12월 31일 목요일</span>
+    <span>발행인 HANS · 매일 아침 자동 발행</span>
+  </div>
+
+  <!-- 1. 주식 리포트 -->
+  <section>
+    <div class="section-num">SECTION 01 · MARKET</div>
+    <h2>주식 리포트</h2>
+    <p>2026년 마지막 거래일이었던 12월 30일, 코스피는 전 거래일보다 1.16%(60.64포인트) 내린 5,177.80에 마감했다. 상반기 사상 처음 9,000선을 돌파했다가 하반기 들어 급락하는 롤러코스터 장세 끝에, 연간으로는 22.9% 상승으로 한 해를 마쳤다. 코스닥은 2.27% 올라 779.11로 장을 마쳤지만 연간으로는 15.8% 하락했다. 미국 증시는 FOMC 의사록에서 나온 긴축 우려로 나스닥·S&amp;P500이 모두 하락했고, 필라델피아 반도체지수(SOX)는 1.49% 빠지며 이틀간 3.4% 밀렸다. 미 10년물 금리는 5.076%로 올랐고 원·달러 환율은 0.26% 오른 1,336.50원을 기록했다.</p>
+    <ul>
+      <li><strong>삼성전자(005930)</strong> 176,500원 (-2.54%) — 리포트는 '매수' 의견을 유지했다. 26E ROE 약 53.7%로 추정되지만 60일 이동평균선 아래에 머물렀고 외국인·기관이 순매도했다.</li>
+      <li><strong>SK하이닉스(000660)</strong> 1,129,000원 (-2.42%) — '중립' 평가. 26E ROE 약 103.9%로 펀더멘털은 강하지만 이동평균선을 하회했고 마이크론 약세 영향을 받았다.</li>
+      <li><strong>TIGER 반도체TOP10(396500)</strong> 24,685원 (-2.08%) — 60일 이동평균선 하회로 '중립' 평가.</li>
+    </ul>
+    <p>국내 증시는 12월 31일·1월 1일 휴장하며, 2027년 첫 거래일은 1월 4일(월)로 예상된다(일부 자료는 1월 2일로 적어 교차 확인이 필요하다). 1월 초로는 한국 12월 수출입 지표와 삼성전자 4분기 잠정실적 발표가 예정돼 있으나 정확한 날짜는 리포트에 명시되지 않았다.</p>
+    <div class="fortune-note">본 리포트는 AI가 생성한 참고 자료이며 투자 권유가 아닙니다(네이버 시세는 실제 KRX 종가와 다를 수 있고, 밸류에이션은 26E 컨센서스 추정치 기준입니다). · <a href="https://casspark78.github.io/stock_analysis/reports/2026-12-31.html" target="_blank">전체 리포트 보기</a></div>
+  </section>
+
+  <!-- 2. 나만의 주요 뉴스 -->
+  <section>
+    <div class="section-num">SECTION 02 · HEADLINES</div>
+    <h2>나만의 주요 뉴스</h2>
+    <div class="news-category">
+      <h3>AI · 신기술</h3>
+      <ul>
+        <li><strong>오라클, 오픈AI 자체 칩 '할라페뇨' 구매에 21조원 조달</strong> — 더인포메이션 보도에 따르면 오라클이 브로드컴에서 157억달러(약 21조원)를 연 5.5% 금리로 빌려 오픈AI의 AI 칩 구매 자금을 댄다. (<a href="https://m.news.nate.com/view/20261231n01780" target="_blank">네이트뉴스</a>)</li>
+        <li><strong>구글, 내년 자체 AI칩 생산량 엔비디아급으로 확대</strong> — 로이터 보도를 인용해 구글이 TSMC 위탁생산을 통해 2027년 엔비디아와 맞먹는 규모의 TPU를 생산할 전망이며, 메타도 구글·블랙스톤 합작사의 2027년 TPU 물량 상당수를 임차하기로 했다고 전해졌다. (<a href="https://m.news.nate.com/view/20261230n03984" target="_blank">네이트뉴스</a>)</li>
+        <li><strong>美 대중 AI 반도체 수출 통제 강화에 반도체주 반등</strong> — 대중국 수출 제한을 강화하는 법안 여파로 낙폭이 컸던 엔비디아·AMD·마이크론 등 반도체주가 저가 매수세에 일제히 반등했다. (<a href="https://newspim.com/news/view/20261230001260" target="_blank">뉴스핌</a>)</li>
+      </ul>
+    </div>
+    <div class="news-category">
+      <h3>경제</h3>
+      <ul>
+        <li><strong>코스피, 2026년 마지막 거래일 1.16% 하락 마감</strong> — 코스피는 60.64포인트 내린 5,177.80으로 올해 장을 마쳤다. 연간으로는 22.9% 상승했지만, 상반기 9,000선을 넘었다가 하반기 급락한 롤러코스터 장세였다. (<a href="https://view.asiae.co.kr/article/2026123015335387912" target="_blank">아시아경제</a>)</li>
+        <li><strong>원·달러 환율 1,333원대, 코스닥은 2.27% 반등</strong> — 코스닥은 779.11로 마감했으나 연간으로는 15.8% 내렸고, 원·달러 환율은 미 긴축 경계감 속에 전 거래일보다 2.7원 오른 1,333.0원을 기록했다. (<a href="https://www.betanews.net/article/view/beta202612300106" target="_blank">베타뉴스</a>)</li>
+      </ul>
+    </div>
+    <div class="news-category">
+      <h3>정치</h3>
+      <ul>
+        <li><strong>조희대 대법원장 탄핵심판, 변론준비 시작…다음 기일 1월 13일</strong> — 헌법재판소가 조희대 대법원장 탄핵소추 사건(2026헌나1) 첫 변론준비기일을 열어 쟁점을 정리했다. 국회 출석 요구 불응, 대법관 격려금·업무추진비 집행의 위법성 의혹 등 6가지가 탄핵 사유로 다퉈졌고, 다음 기일은 2027년 1월 13일로 잡혔다. (<a href="https://news.jkn.co.kr/post/1212703" target="_blank">JKN</a>)</li>
+        <li><strong>국회 일몰법 처리, 필리버스터에 막혀 연말까지 표류</strong> — 국민의힘이 조희대 탄핵에 반대하는 여론전 차원에서 곧 효력이 끊기는 일몰법안 전건에 필리버스터를 선언하면서, 여야가 강제 종결 요건(재적의원 5분의 3)을 둘러싼 줄다리기를 이어가고 있다. (<a href="https://www.koreancenter.or.kr/news/articleView.html?idxno=1460030" target="_blank">연합뉴스</a>)</li>
+      </ul>
+    </div>
+    <div class="news-category">
+      <h3>디스플레이 산업</h3>
+      <ul>
+        <li><strong>삼성D·LGD, CES 2027서 OLED 신제품 나란히 공개 예고</strong> — 삼성디스플레이는 최대 밝기 5,200니트의 QD-OLED 신제품과 첫 83형 QD-OLED 패널을, LG디스플레이는 밝기·색재현력을 개선한 97형 OLED TV용 패널을 다음 달 CES 2027에서 선보일 예정이다. (<a href="https://www.sisaon.co.kr/news/articleView.html?idxno=207329" target="_blank">시사오늘</a>)</li>
+        <li><strong>삼성전자, 2027년형 오디세이 OLED 게이밍 모니터 공개</strong> — 삼성전자가 30일 CES 2027을 앞두고 2027년형 '오디세이' 게이밍 모니터 신제품 라인업을 공개했다. 49형 OLED G9은 듀얼 QHD 해상도와 360Hz 주사율을 함께 지원하는 점이 강조됐다. (<a href="https://seoul.co.kr/news/economy/industry/2026/12/30/20261230500258" target="_blank">서울신문</a>)</li>
+      </ul>
+    </div>
+    <!-- 스포츠 카테고리: 오늘 기준으로 확인 가능한 실제 뉴스(야구·골프 제외)를 찾지 못해 이 블록은 생략합니다. -->
+  </section>
+
+  <!-- 3. 국내 AI 행사 -->
+  <section>
+    <div class="section-num">SECTION 03 · AI EVENTS</div>
+    <h2>다가오는 국내 AI 행사</h2>
+    <table class="event-table">
+      <thead>
+        <tr><th>날짜</th><th>행사</th><th>장소</th><th>비고</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1/14</td><td><a href="https://www.etnews.com/20261223000345" target="_blank">AgentOps 2027</a></td><td>온라인 생중계</td><td>전자신문인터넷 주최 · 무료 · 신청마감 1/13 15:00</td></tr>
+        <tr><td>1/14</td><td><a href="https://etnews.com/20261216000056" target="_blank">2027 Physical AI 세미나</a></td><td>서울 여의도 FKI타워</td><td>순커뮤니케이션 주최 · CES 2027 직후 개최</td></tr>
+        <tr><td>1/16</td><td><a href="https://event-us.kr/aiinsight2027/event/141586" target="_blank">AIinsight 2027</a></td><td>서울 강남 MARU360</td><td>참가비 5,000원 · 신청마감 1/15 23:59</td></tr>
+        <tr><td>1/21</td><td><a href="https://www.digitaltoday.co.kr/en/view/143338/douzone-bizon-to-hold-ai-conference-on-jan-21-to-share-ai-strategies-focused-on-execution" target="_blank">Douzone AI Conference 2027</a></td><td>서울 삼성동 COEX</td><td>더존비즈온 주최 · 고객·파트너 대상 약 500명 규모(등록비·일반 참가 가능 여부는 미확인)</td></tr>
+      </tbody>
+    </table>
+    <div class="standings-note">※ 12월 30일 기준, 오늘부터 한 달 내 행사. 일정·장소는 주최 측 사정으로 바뀔 수 있습니다.</div>
+  </section>
+
+  <!-- 4. 오늘의 역사 -->
+  <section>
+    <div class="section-num">SECTION 04 · THIS DAY</div>
+    <h2>오늘, 역사 속의 이 날</h2>
+    <ul class="history-list">
+      <li><strong>1968년</strong> — 옛 소련의 초음속 여객기 투폴레프 Tu-144가 모스크바 근교 주콥스키 비행장에서 콩코드보다 두 달 앞서 세계 최초로 초음속 비행에 성공했다.</li>
+      <li><strong>1991년</strong> — 남북한이 판문점 접촉을 거쳐 핵무기의 시험·제조·보유·사용 금지를 담은 '한반도 비핵화에 관한 공동선언'에 합의했다(공식 발효는 이듬해 2월 19일).</li>
+    </ul>
+  </section>
+
+  <!-- 5. 오늘의 명언 -->
+  <section>
+    <div class="section-num">SECTION 05 · QUIET WORDS</div>
+    <h2>오늘의 명언</h2>
+    <div class="quote-box">
+      “오늘 해야 할 일을 꼭 붙잡아라. 그러면 내일에 그다지 기대지 않아도 될 것이다. 우리가 미루는 동안, 인생은 쏜살같이 지나간다.”
+      <div class="quote-attr"><span class="who">세네카</span> · 루킬리우스에게 보내는 도덕 서한 제1서한 "시간의 절약에 관하여"</div>
+    </div>
+  </section>
+
+  <!-- 6. 오늘의 운세 -->
+  <section>
+    <div class="section-num">SECTION 06 · FORTUNE</div>
+    <h2>오늘의 운세 (뱀띠 · 1977년생)</h2>
+    <div class="fortune-grid">
+      <div class="fortune-card">
+        <h3>총운</h3>
+        <p>한 해의 마지막 날답게 차분히 정리하는 기운이 강합니다. 새로운 일을 벌이기보다 올해 마무리에 집중하면 내년이 한결 가벼워질 운세예요.</p>
+      </div>
+      <div class="fortune-card">
+        <h3>재물운</h3>
+        <p>올해 증시가 롤러코스터를 탔던 것처럼, 오늘은 큰 베팅보다 현상 유지가 유리합니다. 연말 지출 정리와 가계부 점검에 좋은 기운이 흐릅니다.</p>
+      </div>
+      <div class="fortune-card">
+        <h3>애정운 · 대인관계운</h3>
+        <p>연말 모임에서 오랜만에 만나는 사람과의 대화가 뜻밖에 따뜻하게 풀릴 운이에요. 차분한 말 한마디가 관계에 큰 도움이 됩니다.</p>
+      </div>
+    </div>
+    <div class="fortune-note">※ 재미로 보는 오늘의 운세입니다.</div>
+  </section>
+
+  <!-- 7. 스몰토크 추천 -->
+  <section>
+    <div class="section-num">SECTION 07 · SMALL TALK</div>
+    <h2>오늘 스몰토크 추천</h2>
+    <ul>
+      <li>"코스피가 올해 마지막 거래일에 5,177선으로 마감했대요. 연초 대비 22.9% 올랐다는데, 체감은 어떠셨어요?" — 올 한 해 증시 흐름을 되짚어보는 대화로 시작해보기.</li>
+      <li>"LG 트윈스가 홍창기랑 박동원을 FA로 다 떠나보냈더라고요. 보상선수로 받은 선수들은 어떨까요?" — 스토브리그 소식으로 야구 팬심 자극하기.</li>
+      <li>"올해 마지막 날인데 해넘이 보러 가세요, 아니면 집에서 따뜻하게 보내세요?" — 연말연시 계획을 묻는 가벼운 질문.</li>
+    </ul>
+  </section>
+
+  <!-- 8. 날씨 -->
+  <section>
+    <div class="section-num">SECTION 08 · WEATHER</div>
+    <h2>날씨 (경기도 파주시)</h2>
+    <div class="weather-box">
+      <div class="weather-card">
+        <strong>오늘 (12/31, 목)</strong><br>
+        중기예보 기준 서울 아침 최저 -3도, 낮 최고 3도로, 대체로 흐리고 오전 중 비나 눈이 조금 내릴 가능성이 있습니다. 경기 북부인 파주는 이보다 체감온도가 더 낮을 수 있습니다(파주 단독 수치는 확인하지 못했습니다).
+      </div>
+      <div class="weather-card">
+        <strong>내일 (1/1, 금)</strong><br>
+        새해 첫날은 전국이 대체로 맑고 건조하겠습니다. 중기예보 기준 서울 아침 최저 -8도, 낮 최고 -5도로 추위가 매섭겠고, 파주 등 경기 북부는 체감온도가 더 낮을 전망입니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. KBO 스토브리그 — 시즌 중 LG TWINS 섹션의 오프시즌 대체판 -->
+  <section>
+    <div class="section-num">SECTION 09 · STOVE LEAGUE</div>
+    <h2>KBO 스토브리그</h2>
+    <table class="stove-table">
+      <thead>
+        <tr><th>날짜</th><th>구단</th><th>소식</th></tr>
+      </thead>
+      <tbody>
+        <tr class="is-lg"><td>12/10</td><td>LG</td><td>외야수 홍창기, FA로 KIA 이적(4년 총액 100억원)</td></tr>
+        <tr class="is-lg"><td>12/21</td><td>LG</td><td>포수 박동원, FA로 두산 이적(4년 최대 50억원)</td></tr>
+        <tr class="is-lg"><td>12/28</td><td>LG</td><td>홍창기·박동원 이탈 보상선수로 내야수 박민(KIA)·박지훈(두산) 영입</td></tr>
+        <tr><td>12/3</td><td>SSG</td><td>내야수 구자욱과 8년 총액 308억원 FA 계약 체결</td></tr>
+        <tr><td>12/21</td><td>두산·KT</td><td>포수 김기연·외야수 천현재 ↔ 외야수 배정대, 2대1 트레이드 단행</td></tr>
+      </tbody>
+    </table>
+    <div class="standings-note">※ 12월 28일 기준. KBO 정규시즌 개막 전까지는 이 섹션이 LG 트윈스 자리를 대신합니다.</div>
+  </section>
+
+  <!-- 10. 골프 금주 투어 일정 -->
+  <section>
+    <div class="section-num">SECTION 10 · GOLF</div>
+    <h2>금주 골프 투어</h2>
+    <table class="golf-table">
+      <thead>
+        <tr><th>투어</th><th>대회</th><th>개최지</th><th>상황</th></tr>
+      </thead>
+      <tbody>
+        <tr class="is-off"><td>PGA</td><td>-</td><td>-</td><td>이번 주 대회 없음 (다음 대회는 1월 21일경 디 아메리칸 익스프레스)</td></tr>
+        <tr class="is-off"><td>LPGA</td><td>-</td><td>-</td><td>이번 주 대회 없음 (2027시즌 개막은 2월 초 힐튼 그랜드 베케이션스 챔피언스)</td></tr>
+        <tr class="is-off"><td>LIV</td><td>-</td><td>-</td><td>이번 주 대회 없음 (2027시즌 개막은 2월 홍콩)</td></tr>
+        <tr class="is-off"><td>DP World Tour</td><td>-</td><td>-</td><td>이번 주 대회 없음 (다음 대회는 1월 21~24일 두바이 데저트 클래식)</td></tr>
+        <tr class="is-off"><td>KLPGA</td><td>-</td><td>-</td><td>이번 주 대회 없음 (2027시즌 개막은 3월 예정)</td></tr>
+        <tr class="is-off"><td>JLPGA</td><td>-</td><td>-</td><td>이번 주 대회 없음 (2027시즌 개막은 3월 4일 다이킨 오키드 레이디스)</td></tr>
+      </tbody>
+    </table>
+    <div class="standings-note">※ 12월 30일 기준. 연말연시 휴식기로 6개 투어 모두 이번 주 대회가 없습니다. 세부 일정은 변경될 수 있습니다.</div>
+  </section>
+
+  <!-- 11. 주말 여행지 추천 -->
+  <section>
+    <div class="section-num">SECTION 11 · WEEKEND TRIP</div>
+    <h2>주말에 가면 좋을 국내 여행지</h2>
+    <p><strong>강릉 정동진</strong> — 새해 첫 해돋이로 유명한 곳. 연말연시 주말에 방문하면 일출 명소와 바닷가 카페들을 함께 즐기기 좋습니다.</p>
+    <p><strong>태백산</strong> — 겨울 눈꽃 산행과 함께 해맞이 명소로도 알려진 곳으로, 강원 산간의 설경을 즐기기에 좋은 시기입니다.</p>
+  </section>
+
+  <!-- 12. 오늘의 책 & 베스트셀러 -->
+  <section>
+    <div class="section-num">SECTION 12 · BOOKS</div>
+    <h2>오늘의 책 &amp; 주간 베스트셀러</h2>
+    <table class="rank-table">
+      <thead>
+        <tr><th>순위</th><th>제목</th><th>저자</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td>가호</td><td>무라카미 하루키</td></tr>
+        <tr><td>2</td><td>서늘한 대화</td><td>정재승</td></tr>
+        <tr><td>3</td><td>싯다르타</td><td>헤르만 헤세</td></tr>
+        <tr><td>4</td><td>흔한남매 24</td><td>흔한남매(원작)</td></tr>
+        <tr><td>5</td><td>모순</td><td>양귀자</td></tr>
+      </tbody>
+    </table>
+    <div class="standings-note">※ 교보문고 2026년 12월 3주차(12/18~24) 종합 베스트셀러 기준</div>
+    <div class="book-pick">
+      <h3>오늘의 책</h3>
+      <p><strong>서늘한 대화</strong> · 정재승 — 뇌과학자 정재승 교수가 8년 만에 내놓은 신작으로, 인공지능 시대에 인간은 무엇을 하며 어떻게 살아가야 하는가를 다룬다. 노벨상 수상자, 교사, 학부모, 예술가 등 다양한 이들과 나눈 대화로 구성됐다. 오늘 1면의 AI 반도체 뉴스와 함께 읽어보면 좋을 책이다.</p>
+    </div>
+  </section>
+
+  <!-- 13. 오늘의 짧은 영어 아티클 -->
+  <section>
+    <div class="section-num">SECTION 13 · ENGLISH FOR TODAY</div>
+    <h2>오늘의 짧은 영어 아티클</h2>
+    <div class="english-article">
+      <p class="eng-text">
+        Today is the last day of the year. Many people in Korea like to watch the sunset on December 31st. Then, on January 1st, they travel to the coast to see the first sunrise of the new year. Some families write down their goals for the next year. Others just relax at home with warm tea. No matter how you spend it, the end of a year is a good time to look back. It reminds us that small, steady steps matter more than big plans.
+      </p>
+      <p style="font-size:13px; color:#7a7368;">오늘은 한 해의 마지막 날이다. 한국의 많은 사람들은 12월 31일에 해넘이를 보는 것을 좋아한다. 그리고 1월 1일에는 새해의 첫 해돋이를 보러 해안가로 떠난다. 어떤 가족들은 내년의 목표를 적어 보기도 한다. 어떤 사람들은 그냥 집에서 따뜻한 차를 마시며 쉰다. 어떻게 보내든, 한 해의 끝은 지난 시간을 돌아보기 좋은 때다. 그것은 큰 계획보다 작고 꾸준한 걸음이 더 중요하다는 것을 일깨워준다.</p>
+      <ul class="vocab-list">
+        <li><strong>reflect (동사)</strong> — 되돌아보다, 성찰하다</li>
+        <li><strong>steady (형용사)</strong> — 꾸준한, 안정적인</li>
+        <li><strong>remind (동사)</strong> — 상기시키다</li>
+      </ul>
+      <p class="comprehension-q">Q. According to the article, what do some Korean families do on January 1st?</p>
+    </div>
+  </section>
+
+  <!-- 14. 오늘의 영어 패턴 -->
+  <section>
+    <div class="section-num">SECTION 14 · ENGLISH PATTERNS</div>
+    <h2>오늘의 영어 패턴</h2>
+    <ul class="pattern-list">
+      <li>
+        <div class="pat">Who are you gonna <span class="slot">[선택하다]</span></div>
+        <div class="pat-ko">누구를 [고를] 거야?</div>
+        <div class="pat-ex"><span class="eng"><strong>Ex.</strong> Who are you gonna pick as LG's MVP of this stove league?</span><br><span class="kor">이번 스토브리그에서 LG의 MVP로 누구를 고를 거야?</span></div>
+        <div class="pat-cat">초급 1</div>
+      </li>
+      <li>
+        <div class="pat">who are you gonna <span class="slot">[행동]</span> to the <span class="slot">[행사]</span>?</div>
+        <div class="pat-ko">[그 행사]에 누구를 [데려갈] 거야?</div>
+        <div class="pat-ex"><span class="eng"><strong>Ex.</strong> Who are you gonna bring to the New Year's Eve countdown?</span><br><span class="kor">새해맞이 카운트다운에 누구를 데려갈 거야?</span></div>
+        <div class="pat-cat">초급 1</div>
+      </li>
+      <li>
+        <div class="pat">what <span class="slot">[것]</span> are you gonna <span class="slot">[행동할]</span>?</div>
+        <div class="pat-ko">무슨 [것]을 ~할 거야?</div>
+        <div class="pat-ex"><span class="eng"><strong>Ex.</strong> What goal are you gonna set for 2027?</span><br><span class="kor">2027년에 무슨 목표를 세울 거야?</span></div>
+        <div class="pat-cat">초급 1</div>
+      </li>
+    </ul>
+    <div class="standings-note">※ 전체 240개 중 133~135번 · 약 80일(두 달 반)에 한 바퀴 돕니다.</div>
+  </section>
+
+  <footer>HANS 데일리 · 매일 아침 자동 생성되는 나만의 전용 신문</footer>
+</div>
+</body>
+</html>
